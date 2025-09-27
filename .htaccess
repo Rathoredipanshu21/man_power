@@ -1,0 +1,9 @@
+# Turn on the URL rewriting engine
+RewriteEngine On
+
+# The following conditions prevent the rule from applying to existing files or directories
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# The main rule: take the requested URL and add .php to the end internally
+RewriteRule ^([^/]+)/?$ $1.php [L]
